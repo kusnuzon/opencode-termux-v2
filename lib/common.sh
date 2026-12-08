@@ -140,9 +140,10 @@ set -g automatic-rename off
 set -g window-status-format "#{?#{==:#{window_index},#{@closepending}},#[range=user|k#{window_index}]#[fg=#c0c0c0]  keep    #[range=user|x#{window_index}]#[fg=#5f6368]│#[fg=#ff6b6b#,bold] close   #[default], #[range=user|t#{window_index}]#{p15:#{window_index}:#{=12:window_name}}#[range=user|c#{window_index}] ✕ #[range=user|t#{window_index}]#[fg=#5f6368]│#[default]}#{?#{==:#{window_index},#{e|-|:#{session_windows},1}},#[range=user|new]#[fg=#e0e0e0#,bold] ✚ #[default],#[default]}"
 set -g window-status-current-format "#{?#{==:#{window_index},#{@closepending}},#[range=user|k#{window_index}]#[fg=#c0c0c0]  keep    #[range=user|x#{window_index}]#[fg=#5f6368]│#[fg=#ff6b6b#,bold] close   #[default],#[fg=#ffffff#,bg=#2a2a2a#,bold] #[range=user|t#{window_index}]#{p15:#{window_index}:#{=12:window_name}}#[range=user|c#{window_index}] ✕ #[range=user|t#{window_index}] #[default]}#{?#{==:#{window_index},#{e|-|:#{session_windows},1}},#[range=user|new]#[fg=#e0e0e0#,bold] ✚ #[default],#[default]}"
 set -g window-status-current-style "default"
-# The "✚" button lives on the last tab (see the formats above), so the right
-# end of the bar stays empty.
-set -g status-right ""
+# The "✚" button lives on the last tab; the right end carries the work.sh
+# progress meter ONLY while a job runs (empty user option renders nothing) —
+# the Android keyboard covers the bottom pane border, the top bar does not.
+set -g status-right '#{@workmeter}'
 
 bind-key -n MouseDown1Status "run-shell \"sh \$HOME/.config/codemux/tabctl.sh tap '#{mouse_status_range}' >/dev/null 2>&1; exit 0\""
 set -g pane-border-style "fg=#2a2a2a"
